@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROWLINK｜中小企業・個人事業主のためのWEBマーケティング</title>
+<meta name="description" content="SNS運用・広告運用・Web集客まで。中小企業・個人事業主さま専門のWEBマーケティングパートナー GROWLINK。戦略から運用までワンストップで支援します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;-webkit-font-smoothing:antialiased;font-family:'Noto Sans JP',sans-serif;color:#26344b;min-height:100%;}
+  button{font-family:inherit;}
+  input,textarea,select{font-family:inherit;}
+  a{color:inherit;}
+
+  /* hover states (converted from design style-hover) */
+  .btn-header:hover{background:#1741c4 !important;}
+  .btn-primary:hover{background:#2a5cf0 !important;transform:translateY(-2px);}
+  .btn-ghost:hover{background:rgba(255,255,255,0.18) !important;}
+  .btn-dark:hover{background:#16335c !important;}
+  .btn-submit:hover{background:#1741c4 !important;}
+  .service-card{transition:transform .2s,box-shadow .2s;}
+  .service-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(11,31,58,0.12) !important;}
+
+  /* responsive nav: desktop >=860, mobile <860 */
+  .nav-desktop{display:flex;}
+  .nav-mobile{display:none;}
+  @media (max-width:859px){
+    .nav-desktop{display:none;}
+    .nav-mobile{display:flex;}
+  }
+
+  /* SPA page switching */
+  .page{display:none;}
+  .page.is-active{display:block;}
+
+  /* active nav underline */
+  .nav-underline{display:none;width:18px;height:3px;border-radius:2px;background:#1d4ed8;}
+  .nav-item.is-active .nav-underline{display:block;}
+
+  /* mobile menu overlay */
+  #mobileMenu{display:none;}
+  #mobileMenu.is-open{display:flex;}
+</style>
+</head>
+<body>
+<div style="background:#fff;min-height:100%;">
+
+  <!-- ============ HEADER ============ -->
+  <header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #e8edf5;">
+    <div style="max-width:1180px;margin:0 auto;padding:0 22px;height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+      <button data-nav="top" style="display:flex;align-items:center;gap:11px;background:none;border:none;cursor:pointer;padding:0;">
+        <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#0b1f3a);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;">G</span>
+        <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1;">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:19px;letter-spacing:-0.02em;color:#0b1f3a;">GROWLINK</span>
+          <span style="font-size:9.5px;letter-spacing:0.14em;color:#8a98ad;margin-top:3px;">WEB MARKETING</span>
+        </span>
+      </button>
+
+      <nav class="nav-desktop" style="align-items:center;gap:30px;">
+        <div class="nav-item" data-page-tab="top" style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <button data-nav="top" style="background:none;border:none;cursor:pointer;font-size:15px;font-weight:700;color:#26344b;padding:2px;">トップ</button>
+          <span class="nav-underline"></span>
+        </div>
+        <div class="nav-item" data-page-tab="service" style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <button data-nav="service" style="background:none;border:none;cursor:pointer;font-size:15px;font-weight:700;color:#26344b;padding:2px;">サービス</button>
+          <span class="nav-underline"></span>
+        </div>
+        <div class="nav-item" data-page-tab="company" style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+          <button data-nav="company" style="background:none;border:none;cursor:pointer;font-size:15px;font-weight:700;color:#26344b;padding:2px;">会社概要</button>
+          <span class="nav-underline"></span>
+        </div>
+        <button class="btn-header" data-nav="contact" style="background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(29,78,216,0.26);transition:background .2s;">無料相談はこちら</button>
+      </nav>
+
+      <button class="nav-mobile" id="hamburger" aria-label="メニュー" style="width:44px;height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#f3f6fb;border:1px solid #e2e9f3;border-radius:11px;cursor:pointer;">
+        <span style="width:20px;height:2px;background:#0b1f3a;border-radius:2px;"></span>
+        <span style="width:20px;height:2px;background:#0b1f3a;border-radius:2px;"></span>
+        <span style="width:20px;height:2px;background:#0b1f3a;border-radius:2px;"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div id="mobileMenu" style="position:fixed;inset:0;z-index:60;background:#fff;flex-direction:column;padding:18px 22px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:36px;margin-bottom:18px;">
+      <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:19px;color:#0b1f3a;">GROWLINK</span>
+      <button id="menuClose" aria-label="閉じる" style="width:42px;height:42px;background:#f3f6fb;border:1px solid #e2e9f3;border-radius:11px;cursor:pointer;font-size:22px;color:#0b1f3a;line-height:1;">×</button>
+    </div>
+    <button data-nav="top" style="text-align:left;background:none;border:none;border-bottom:1px solid #eef2f8;padding:20px 4px;font-size:18px;font-weight:700;color:#0b1f3a;cursor:pointer;">トップ</button>
+    <button data-nav="service" style="text-align:left;background:none;border:none;border-bottom:1px solid #eef2f8;padding:20px 4px;font-size:18px;font-weight:700;color:#0b1f3a;cursor:pointer;">サービス紹介</button>
+    <button data-nav="company" style="text-align:left;background:none;border:none;border-bottom:1px solid #eef2f8;padding:20px 4px;font-size:18px;font-weight:700;color:#0b1f3a;cursor:pointer;">会社概要</button>
+    <button data-nav="privacy" style="text-align:left;background:none;border:none;border-bottom:1px solid #eef2f8;padding:20px 4px;font-size:18px;font-weight:700;color:#0b1f3a;cursor:pointer;">プライバシーポリシー</button>
+    <button data-nav="contact" style="margin-top:26px;background:#1d4ed8;color:#fff;border:none;border-radius:14px;padding:18px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 22px rgba(29,78,216,0.28);">無料で相談する</button>
+  </div>
+
+  <main>
+
+    <!-- ============ TOP ============ -->
+    <div class="page" data-page="top">
+      <section style="position:relative;display:flex;align-items:center;min-height:clamp(540px,82vh,720px);overflow:hidden;">
+        <div style="position:absolute;inset:0;">
+          <img src="assets/hero.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:65% center;">
+          <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,24,46,0.94) 0%,rgba(9,27,52,0.80) 40%,rgba(9,27,52,0.34) 100%);"></div>
+        </div>
+        <div style="position:relative;max-width:1180px;margin:0 auto;padding:48px 22px;width:100%;">
+          <div style="max-width:660px;">
+            <span style="display:inline-block;font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.16em;font-size:12.5px;color:#7eb0ff;background:rgba(125,168,255,0.12);border:1px solid rgba(125,168,255,0.3);padding:8px 16px;border-radius:999px;">中小企業・個人事業主さま専門</span>
+            <h1 style="font-family:'Zen Kaku Gothic New';font-weight:900;color:#fff;font-size:clamp(31px,5.4vw,56px);line-height:1.32;letter-spacing:-0.01em;margin:22px 0 0;">売上につながる集客を、<br>まるごとおまかせ。</h1>
+            <p style="color:rgba(255,255,255,0.86);font-size:clamp(15px,1.8vw,18px);line-height:1.95;margin:22px 0 0;max-width:560px;">SNS運用・広告運用・Web集客まで。むずかしいことは全部おまかせで、あなたのビジネスの成果に、とことん寄り添うWEBマーケティングパートナーです。</p>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;">
+              <button class="btn-primary" data-nav="contact" style="background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:17px 34px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 26px rgba(29,78,216,0.4);transition:transform .2s,background .2s;">無料で相談してみる</button>
+              <button class="btn-ghost" data-nav="service" style="background:rgba(255,255,255,0.08);color:#fff;border:1.5px solid rgba(255,255,255,0.55);border-radius:999px;padding:17px 30px;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s;">サービスを見る →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div style="background:#0b1f3a;color:#cdd9ec;">
+        <div style="max-width:1180px;margin:0 auto;padding:16px 22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;font-size:13.5px;font-weight:500;">
+          <span>✓ ご相談は何度でも無料</span>
+          <span style="opacity:0.4;">/</span>
+          <span>✓ 初期費用をおさえた料金設計</span>
+          <span style="opacity:0.4;">/</span>
+          <span>✓ ご契約後2〜3週間で公開</span>
+        </div>
+      </div>
+
+      <!-- pains -->
+      <section style="background:#f4f7fc;padding:clamp(64px,9vw,108px) 22px;">
+        <div style="max-width:1080px;margin:0 auto;">
+          <div style="text-align:center;max-width:680px;margin:0 auto;">
+            <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:13px;color:#1d4ed8;">Worries</span>
+            <h2 style="font-family:'Zen Kaku Gothic New';font-weight:800;color:#0b1f3a;font-size:clamp(25px,3.8vw,38px);line-height:1.4;margin:14px 0 0;">こんなお悩み、ありませんか？</h2>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:48px;">
+            <div style="background:#fff;border:1px solid #e7eef8;border-radius:18px;padding:28px 24px;box-shadow:0 6px 22px rgba(11,31,58,0.05);">
+              <div style="font-size:30px;line-height:1;">🤔</div>
+              <p style="margin:16px 0 0;font-weight:700;font-size:16px;color:#0b1f3a;line-height:1.6;">何から始めればいいか分からない</p>
+            </div>
+            <div style="background:#fff;border:1px solid #e7eef8;border-radius:18px;padding:28px 24px;box-shadow:0 6px 22px rgba(11,31,58,0.05);">
+              <div style="font-size:30px;line-height:1;">💸</div>
+              <p style="margin:16px 0 0;font-weight:700;font-size:16px;color:#0b1f3a;line-height:1.6;">広告費をかけても成果が出ない</p>
+            </div>
+            <div style="background:#fff;border:1px solid #e7eef8;border-radius:18px;padding:28px 24px;box-shadow:0 6px 22px rgba(11,31,58,0.05);">
+              <div style="font-size:30px;line-height:1;">📱</div>
+              <p style="margin:16px 0 0;font-weight:700;font-size:16px;color:#0b1f3a;line-height:1.6;">SNSを始めたけど続かない</p>
+            </div>
+            <div style="background:#fff;border:1px solid #e7eef8;border-radius:18px;padding:28px 24px;box-shadow:0 6px 22px rgba(11,31,58,0.05);">
+              <div style="font-size:30px;line-height:1;">⏱️</div>
+              <p style="margin:16px 0 0;font-weight:700;font-size:16px;color:#0b1f3a;line-height:1.6;">忙しくて手が回らない</p>
+            </div>
+          </div>
+          <p style="text-align:center;margin:40px 0 0;font-size:clamp(17px,2.4vw,22px);font-weight:700;color:#0b1f3a;line-height:1.7;">そのお悩み、<span style="color:#1d4ed8;">GROWLINK</span>がまるごと解決します。</p>
+        </div>
+      </section>
+
+      <!-- services -->
+      <section style="padding:clamp(64px,9vw,112px) 22px;">
+        <div style="max-width:1080px;margin:0 auto;">
+          <div style="text-align:center;max-width:680px;margin:0 auto;">
+            <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:13px;color:#1d4ed8;">Services</span>
+            <h2 style="font-family:'Zen Kaku Gothic New';font-weight:800;color:#0b1f3a;font-size:clamp(25px,3.8vw,38px);line-height:1.4;margin:14px 0 14px;">3つの強みで集客を支援</h2>
+            <p style="color:#5a6a82;font-size:15px;line-height:1.95;">戦略づくりから日々の運用・改善まで、ワンストップでサポートします。</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:48px;">
+            <div class="service-card" style="background:#fff;border:1px solid #e7eef8;border-radius:20px;overflow:hidden;box-shadow:0 8px 26px rgba(11,31,58,0.06);">
+              <img src="assets/web.png" alt="" style="width:100%;height:180px;object-fit:cover;display:block;">
+              <div style="padding:26px 24px 28px;">
+                <span style="font-family:'Plus Jakarta Sans';font-weight:700;color:#9bb0cf;font-size:13px;">01</span>
+                <h3 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:20px;margin:6px 0 12px;">Web集客・SEO対策</h3>
+                <p style="color:#54657e;font-size:14.5px;line-height:1.9;margin:0;">ホームページの改善と検索対策で、「見つけてもらえる」仕組みをつくります。問い合わせにつながる導線まで設計します。</p>
+              </div>
+            </div>
+            <div class="service-card" style="background:#fff;border:1px solid #e7eef8;border-radius:20px;overflow:hidden;box-shadow:0 8px 26px rgba(11,31,58,0.06);">
+              <img src="assets/sns.png" alt="" style="width:100%;height:180px;object-fit:cover;display:block;">
+              <div style="padding:26px 24px 28px;">
+                <span style="font-family:'Plus Jakarta Sans';font-weight:700;color:#9bb0cf;font-size:13px;">02</span>
+                <h3 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:20px;margin:6px 0 12px;">SNS運用支援</h3>
+                <p style="color:#54657e;font-size:14.5px;line-height:1.9;margin:0;">Instagram・X・LINEなど、投稿企画から運用代行まで。「続けられる」発信でファンと見込み客を増やします。</p>
+              </div>
+            </div>
+            <div class="service-card" style="background:#fff;border:1px solid #e7eef8;border-radius:20px;overflow:hidden;box-shadow:0 8px 26px rgba(11,31,58,0.06);">
+              <img src="assets/smile.png" alt="" style="width:100%;height:180px;object-fit:cover;display:block;">
+              <div style="padding:26px 24px 28px;">
+                <span style="font-family:'Plus Jakarta Sans';font-weight:700;color:#9bb0cf;font-size:13px;">03</span>
+                <h3 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:20px;margin:6px 0 12px;">広告運用</h3>
+                <p style="color:#54657e;font-size:14.5px;line-height:1.9;margin:0;">Google・Meta広告などを費用対効果重視で運用。少ない予算でもムダなく、成果につながる出稿を行います。</p>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:40px;">
+            <button class="btn-dark" data-nav="service" style="background:#0b1f3a;color:#fff;border:none;border-radius:999px;padding:15px 34px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s;">サービスの詳細を見る →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- reasons -->
+      <section style="background:linear-gradient(180deg,#f4f7fc,#eaf1fb);padding:clamp(64px,9vw,112px) 22px;">
+        <div style="max-width:1080px;margin:0 auto;">
+          <div style="text-align:center;">
+            <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:13px;color:#1d4ed8;">Why GROWLINK</span>
+            <h2 style="font-family:'Zen Kaku Gothic New';font-weight:800;color:#0b1f3a;font-size:clamp(25px,3.8vw,38px);line-height:1.4;margin:14px 0 0;">選ばれる3つの理由</h2>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin-top:48px;">
+            <div style="background:#fff;border-radius:20px;padding:34px 28px;box-shadow:0 8px 26px rgba(11,31,58,0.07);">
+              <div style="width:54px;height:54px;border-radius:15px;background:#eaf1ff;display:flex;align-items:center;justify-content:center;color:#1d4ed8;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <h3 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:19px;margin:20px 0 10px;">中小企業に合った適正価格</h3>
+              <p style="color:#54657e;font-size:14.5px;line-height:1.9;margin:0;">大手にありがちな高額な初期費用は不要。事業の規模やご予算に合わせて、無理なく続けられるプランをご提案します。</p>
+            </div>
+            <div style="background:#fff;border-radius:20px;padding:34px 28px;box-shadow:0 8px 26px rgba(11,31,58,0.07);">
+              <div style="width:54px;height:54px;border-radius:15px;background:#eaf1ff;display:flex;align-items:center;justify-content:center;color:#1d4ed8;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <h3 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:19px;margin:20px 0 10px;">戦略から運用までワンストップ</h3>
+              <p style="color:#54657e;font-size:14.5px;line-height:1.9;margin:0;">サイト制作・SNS・広告までまとめて対応。複数の業者をまたぐ手間がなく、一貫した戦略でスピーディに動けます。</p>
+            </div>
+            <div style="background:#fff;border-radius:20px;padding:34px 28px;box-shadow:0 8px 26px rgba(11,31,58,0.07);">
+              <div style="width:54px;height:54px;border-radius:15px;background:#eaf1ff;display:flex;align-items:center;justify-content:center;color:#1d4ed8;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg>
+              </div>
+              <h3 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:19px;margin:20px 0 10px;">数字で見える伴走サポート</h3>
+              <p style="color:#54657e;font-size:14.5px;line-height:1.9;margin:0;">成果はレポートでわかりやすくご報告。「やりっぱなし」にせず、一緒に改善を重ねながら成長を後押しします。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- flow -->
+      <section style="padding:clamp(64px,9vw,108px) 22px;">
+        <div style="max-width:1080px;margin:0 auto;">
+          <div style="text-align:center;">
+            <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:13px;color:#1d4ed8;">Flow</span>
+            <h2 style="font-family:'Zen Kaku Gothic New';font-weight:800;color:#0b1f3a;font-size:clamp(25px,3.8vw,38px);line-height:1.4;margin:14px 0 0;">ご相談から運用開始まで</h2>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:48px;">
+            <div style="background:#f4f7fc;border-radius:18px;padding:30px 26px;border:1px solid #e7eef8;">
+              <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:34px;color:#cdd9ee;">01</span>
+              <h3 style="font-weight:700;color:#0b1f3a;font-size:17px;margin:10px 0 8px;">お問い合わせ</h3>
+              <p style="color:#54657e;font-size:14px;line-height:1.8;margin:0;">フォームまたはLINEから、お気軽にご連絡ください。</p>
+            </div>
+            <div style="background:#f4f7fc;border-radius:18px;padding:30px 26px;border:1px solid #e7eef8;">
+              <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:34px;color:#cdd9ee;">02</span>
+              <h3 style="font-weight:700;color:#0b1f3a;font-size:17px;margin:10px 0 8px;">無料ヒアリング・ご提案</h3>
+              <p style="color:#54657e;font-size:14px;line-height:1.8;margin:0;">課題やご予算をお聞きし、最適なプランをご提案します。</p>
+            </div>
+            <div style="background:#f4f7fc;border-radius:18px;padding:30px 26px;border:1px solid #e7eef8;">
+              <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:34px;color:#cdd9ee;">03</span>
+              <h3 style="font-weight:700;color:#0b1f3a;font-size:17px;margin:10px 0 8px;">ご契約・初期設計</h3>
+              <p style="color:#54657e;font-size:14px;line-height:1.8;margin:0;">ご納得いただいてからスタート。戦略と体制を整えます。</p>
+            </div>
+            <div style="background:#f4f7fc;border-radius:18px;padding:30px 26px;border:1px solid #e7eef8;">
+              <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:34px;color:#cdd9ee;">04</span>
+              <h3 style="font-weight:700;color:#0b1f3a;font-size:17px;margin:10px 0 8px;">運用開始・改善</h3>
+              <p style="color:#54657e;font-size:14px;line-height:1.8;margin:0;">運用しながら数字を確認し、二人三脚で成果を伸ばします。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA band (shared) -->
+      <section style="position:relative;overflow:hidden;background:#0b1f3a;">
+        <img src="assets/cta.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.18;">
+        <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(11,31,58,0.96),rgba(20,49,92,0.86));"></div>
+        <div style="position:relative;max-width:840px;margin:0 auto;padding:clamp(56px,8vw,84px) 22px;text-align:center;">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:12.5px;color:#7eb0ff;">Contact</span>
+          <h2 style="font-family:'Zen Kaku Gothic New';font-weight:900;color:#fff;font-size:clamp(24px,3.8vw,38px);line-height:1.45;margin:14px 0 14px;">まずは、無料でご相談ください。</h2>
+          <p style="color:rgba(255,255,255,0.82);font-size:15px;line-height:1.95;margin:0 auto 30px;max-width:520px;">「何から始めればいい？」という段階で大丈夫です。お話をうかがって、あなたに合った進め方をご提案します。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+            <button class="btn-primary" data-nav="contact" style="background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:16px 34px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 26px rgba(29,78,216,0.4);transition:transform .2s,background .2s;">フォームから相談する</button>
+            <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:#06c755;color:#fff;text-decoration:none;border-radius:999px;padding:16px 30px;font-size:16px;font-weight:700;">LINEで相談する</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ SERVICE ============ -->
+    <div class="page" data-page="service">
+      <div style="background:#0b1f3a;padding:clamp(56px,8vw,88px) 22px;">
+        <div style="max-width:1080px;margin:0 auto;">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:12.5px;color:#7eb0ff;">Services</span>
+          <h1 style="font-family:'Zen Kaku Gothic New';font-weight:900;color:#fff;font-size:clamp(28px,4.6vw,46px);margin:12px 0 0;">サービス紹介</h1>
+          <p style="color:rgba(255,255,255,0.78);font-size:15px;line-height:1.9;margin:14px 0 0;max-width:560px;">集客のお悩みに合わせて、必要なところから無理なく始められます。3つのサービスを単体でも、組み合わせでもご利用いただけます。</p>
+        </div>
+      </div>
+
+      <section style="padding:clamp(56px,8vw,96px) 22px;">
+        <div style="max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(56px,8vw,84px);">
+
+          <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,52px);align-items:center;">
+            <div style="flex:1 1 300px;min-width:280px;">
+              <img src="assets/web.png" alt="" style="width:100%;border-radius:20px;box-shadow:0 14px 32px rgba(11,31,58,0.14);display:block;">
+            </div>
+            <div style="flex:1 1 300px;min-width:280px;">
+              <span style="display:inline-block;background:#eaf1ff;color:#1d4ed8;font-family:'Plus Jakarta Sans';font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;">01 / Web・SEO</span>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:800;color:#0b1f3a;font-size:clamp(22px,3vw,30px);margin:16px 0 12px;">Web集客・SEO対策</h2>
+              <p style="color:#54657e;font-size:15px;line-height:1.95;margin:0 0 18px;">「ホームページはあるけれど問い合わせが来ない」を解決します。検索で見つけてもらう対策と、訪れた人が思わず問い合わせたくなる導線づくりをセットで行います。</p>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#374559;"><span style="color:#1d4ed8;font-weight:800;">✓</span>キーワード調査・SEO内部対策</li>
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#374559;"><span style="color:#1d4ed8;font-weight:800;">✓</span>サイト改善・LP（ランディングページ）制作</li>
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#374559;"><span style="color:#1d4ed8;font-weight:800;">✓</span>問い合わせ導線・コンテンツ設計</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap-reverse;gap:clamp(28px,4vw,52px);align-items:center;">
+            <div style="flex:1 1 300px;min-width:280px;">
+              <span style="display:inline-block;background:#eaf1ff;color:#1d4ed8;font-family:'Plus Jakarta Sans';font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;">02 / SNS</span>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:800;color:#0b1f3a;font-size:clamp(22px,3vw,30px);margin:16px 0 12px;">SNS運用支援</h2>
+              <p style="color:#54657e;font-size:15px;line-height:1.95;margin:0 0 18px;">「始めたけど続かない」「何を投稿すればいいか分からない」をサポート。発信のコンセプト設計から投稿制作・運用代行まで、続けられる形で伴走します。</p>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#374559;"><span style="color:#1d4ed8;font-weight:800;">✓</span>Instagram・X・LINE等の運用代行</li>
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#374559;"><span style="color:#1d4ed8;font-weight:800;">✓</span>投稿企画・コンテンツ制作</li>
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#374559;"><span style="color:#1d4ed8;font-weight:800;">✓</span>分析レポート・フォロワー施策</li>
+              </ul>
+            </div>
+            <div style="flex:1 1 300px;min-width:280px;">
+              <img src="assets/sns.png" alt="" style="width:100%;border-radius:20px;box-shadow:0 14px 32px rgba(11,31,58,0.14);display:block;">
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,52px);align-items:center;">
+            <div style="flex:1 1 300px;min-width:280px;">
+              <img src="assets/smile.png" alt="" style="width:100%;border-radius:20px;box-shadow:0 14px 32px rgba(11,31,58,0.14);display:block;">
+            </div>
+            <div style="flex:1 1 300px;min-width:280px;">
+              <span style="display:inline-block;background:#eaf1ff;color:#1d4ed8;font-family:'Plus Jakarta Sans';font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;">03 / Ads</span>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:800;color:#0b1f3a;font-size:clamp(22px,3vw,30px);margin:16px 0 12px;">広告運用</h2>
+              <p style="color:#54657e;font-size:15px;line-height:1.95;margin:0 0 18px;">限られた予算でも、ムダなく成果を出すための広告運用を行います。配信後も数字を見ながら細かく改善し、費用対効果を最大化します。</p>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#374559;"><span style="color:#1d4ed8;font-weight:800;">✓</span>Google・Yahoo!・Meta広告の運用</li>
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#374559;"><span style="color:#1d4ed8;font-weight:800;">✓</span>バナー・広告クリエイティブ制作</li>
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#374559;"><span style="color:#1d4ed8;font-weight:800;">✓</span>効果測定・改善レポート</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="max-width:1040px;margin:clamp(56px,8vw,80px) auto 0;background:#f4f7fc;border:1px solid #e7eef8;border-radius:20px;padding:34px 28px;text-align:center;">
+          <p style="margin:0 0 6px;font-weight:700;color:#0b1f3a;font-size:18px;">料金はご予算に合わせてご提案します</p>
+          <p style="margin:0 0 22px;color:#54657e;font-size:14.5px;line-height:1.9;">「まずは広告だけ」「SNSとサイト改善をセットで」など、状況に応じて柔軟に対応可能です。まずはお気軽にご相談ください。</p>
+          <button class="btn-header" data-nav="contact" style="background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:15px 34px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 10px 22px rgba(29,78,216,0.26);transition:background .2s;">無料で相談する</button>
+        </div>
+      </section>
+
+      <!-- CTA band (shared) -->
+      <section style="position:relative;overflow:hidden;background:#0b1f3a;">
+        <img src="assets/cta.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.18;">
+        <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(11,31,58,0.96),rgba(20,49,92,0.86));"></div>
+        <div style="position:relative;max-width:840px;margin:0 auto;padding:clamp(56px,8vw,84px) 22px;text-align:center;">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:12.5px;color:#7eb0ff;">Contact</span>
+          <h2 style="font-family:'Zen Kaku Gothic New';font-weight:900;color:#fff;font-size:clamp(24px,3.8vw,38px);line-height:1.45;margin:14px 0 14px;">まずは、無料でご相談ください。</h2>
+          <p style="color:rgba(255,255,255,0.82);font-size:15px;line-height:1.95;margin:0 auto 30px;max-width:520px;">「何から始めればいい？」という段階で大丈夫です。お話をうかがって、あなたに合った進め方をご提案します。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+            <button class="btn-primary" data-nav="contact" style="background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:16px 34px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 26px rgba(29,78,216,0.4);transition:transform .2s,background .2s;">フォームから相談する</button>
+            <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:#06c755;color:#fff;text-decoration:none;border-radius:999px;padding:16px 30px;font-size:16px;font-weight:700;">LINEで相談する</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ COMPANY ============ -->
+    <div class="page" data-page="company">
+      <div style="background:#0b1f3a;padding:clamp(56px,8vw,88px) 22px;">
+        <div style="max-width:1080px;margin:0 auto;">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:12.5px;color:#7eb0ff;">Company</span>
+          <h1 style="font-family:'Zen Kaku Gothic New';font-weight:900;color:#fff;font-size:clamp(28px,4.6vw,46px);margin:12px 0 0;">会社概要</h1>
+        </div>
+      </div>
+
+      <section style="padding:clamp(56px,8vw,96px) 22px;">
+        <div style="max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,52px);align-items:center;">
+          <div style="flex:1 1 280px;min-width:260px;">
+            <img src="assets/handshake.png" alt="" style="width:100%;border-radius:20px;box-shadow:0 14px 32px rgba(11,31,58,0.14);display:block;">
+          </div>
+          <div style="flex:1.2 1 320px;min-width:280px;">
+            <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.16em;font-size:12.5px;color:#1d4ed8;">MESSAGE</span>
+            <h2 style="font-family:'Zen Kaku Gothic New';font-weight:800;color:#0b1f3a;font-size:clamp(22px,3vw,30px);line-height:1.5;margin:12px 0 16px;">中小企業の挑戦を、<br>マーケティングで後押しする。</h2>
+            <p style="color:#54657e;font-size:15px;line-height:2;margin:0;">「良い商品やサービスがあるのに、知ってもらえていない」——そんな中小企業・個人事業主の方は少なくありません。私たちGROWLINKは、専門知識や人手が足りなくても成果を出せるよう、集客のパートナーとして伴走します。むずかしいことはわかりやすく、ムダなコストはかけずに。一社一社の成長に、まっすぐ向き合っていきます。</p>
+          </div>
+        </div>
+
+        <div style="max-width:760px;margin:clamp(48px,7vw,72px) auto 0;">
+          <h2 style="font-family:'Zen Kaku Gothic New';font-weight:800;color:#0b1f3a;font-size:22px;margin:0 0 22px;text-align:center;">会社情報</h2>
+          <dl style="margin:0;border-top:1px solid #e7eef8;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px 24px;padding:18px 4px;border-bottom:1px solid #e7eef8;">
+              <dt style="flex:0 0 160px;font-weight:700;color:#0b1f3a;font-size:14.5px;">会社名</dt>
+              <dd style="margin:0;flex:1 1 240px;color:#54657e;font-size:14.5px;line-height:1.8;">株式会社グロウリンク（仮称）<span style="color:#9aa7bb;font-size:12.5px;"> ※名称は調整中</span></dd>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px 24px;padding:18px 4px;border-bottom:1px solid #e7eef8;">
+              <dt style="flex:0 0 160px;font-weight:700;color:#0b1f3a;font-size:14.5px;">設立</dt>
+              <dd style="margin:0;flex:1 1 240px;color:#54657e;font-size:14.5px;line-height:1.8;">2026年（予定）</dd>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px 24px;padding:18px 4px;border-bottom:1px solid #e7eef8;">
+              <dt style="flex:0 0 160px;font-weight:700;color:#0b1f3a;font-size:14.5px;">代表者</dt>
+              <dd style="margin:0;flex:1 1 240px;color:#54657e;font-size:14.5px;line-height:1.8;">（後日掲載）</dd>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px 24px;padding:18px 4px;border-bottom:1px solid #e7eef8;">
+              <dt style="flex:0 0 160px;font-weight:700;color:#0b1f3a;font-size:14.5px;">事業内容</dt>
+              <dd style="margin:0;flex:1 1 240px;color:#54657e;font-size:14.5px;line-height:1.8;">WEBマーケティング支援事業<br>（Web集客・SEO対策／SNS運用支援／広告運用）</dd>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px 24px;padding:18px 4px;border-bottom:1px solid #e7eef8;">
+              <dt style="flex:0 0 160px;font-weight:700;color:#0b1f3a;font-size:14.5px;">所在地</dt>
+              <dd style="margin:0;flex:1 1 240px;color:#54657e;font-size:14.5px;line-height:1.8;">（後日掲載）</dd>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px 24px;padding:18px 4px;border-bottom:1px solid #e7eef8;">
+              <dt style="flex:0 0 160px;font-weight:700;color:#0b1f3a;font-size:14.5px;">お問い合わせ</dt>
+              <dd style="margin:0;flex:1 1 240px;color:#54657e;font-size:14.5px;line-height:1.8;">contact@growlink.example.jp</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- CTA band (shared) -->
+      <section style="position:relative;overflow:hidden;background:#0b1f3a;">
+        <img src="assets/cta.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.18;">
+        <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(11,31,58,0.96),rgba(20,49,92,0.86));"></div>
+        <div style="position:relative;max-width:840px;margin:0 auto;padding:clamp(56px,8vw,84px) 22px;text-align:center;">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:12.5px;color:#7eb0ff;">Contact</span>
+          <h2 style="font-family:'Zen Kaku Gothic New';font-weight:900;color:#fff;font-size:clamp(24px,3.8vw,38px);line-height:1.45;margin:14px 0 14px;">まずは、無料でご相談ください。</h2>
+          <p style="color:rgba(255,255,255,0.82);font-size:15px;line-height:1.95;margin:0 auto 30px;max-width:520px;">「何から始めればいい？」という段階で大丈夫です。お話をうかがって、あなたに合った進め方をご提案します。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+            <button class="btn-primary" data-nav="contact" style="background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:16px 34px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 26px rgba(29,78,216,0.4);transition:transform .2s,background .2s;">フォームから相談する</button>
+            <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:#06c755;color:#fff;text-decoration:none;border-radius:999px;padding:16px 30px;font-size:16px;font-weight:700;">LINEで相談する</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CONTACT ============ -->
+    <div class="page" data-page="contact">
+      <div style="background:#0b1f3a;padding:clamp(56px,8vw,88px) 22px;">
+        <div style="max-width:1080px;margin:0 auto;">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:12.5px;color:#7eb0ff;">Contact</span>
+          <h1 style="font-family:'Zen Kaku Gothic New';font-weight:900;color:#fff;font-size:clamp(28px,4.6vw,46px);margin:12px 0 0;">お問い合わせ</h1>
+          <p style="color:rgba(255,255,255,0.78);font-size:15px;line-height:1.9;margin:14px 0 0;max-width:560px;">ご相談・お見積りは無料です。「何から始めれば？」という段階でもお気軽にどうぞ。2営業日以内にご返信します。</p>
+        </div>
+      </div>
+
+      <section style="padding:clamp(48px,7vw,84px) 22px;">
+        <div style="max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,44px);align-items:flex-start;">
+
+          <div style="flex:1.4 1 360px;min-width:300px;">
+            <div id="formDone" style="display:none;background:#eef6ee;border:1px solid #cfe6cf;border-radius:20px;padding:40px 30px;text-align:center;">
+              <div style="width:60px;height:60px;border-radius:50%;background:#2e9c52;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <h3 style="font-family:'Zen Kaku Gothic New';font-weight:800;color:#0b1f3a;font-size:22px;margin:0 0 10px;">送信が完了しました</h3>
+              <p style="color:#54657e;font-size:14.5px;line-height:1.9;margin:0;">お問い合わせありがとうございます。<br>担当より2営業日以内にご連絡いたします。</p>
+            </div>
+            <form id="contactForm" style="background:#fff;border:1px solid #e7eef8;border-radius:20px;padding:clamp(24px,4vw,38px);box-shadow:0 10px 30px rgba(11,31,58,0.06);">
+              <div style="display:flex;flex-direction:column;gap:20px;">
+                <label style="display:flex;flex-direction:column;gap:8px;">
+                  <span style="font-size:13.5px;font-weight:700;color:#0b1f3a;">お名前 <span style="color:#e8482b;">*</span></span>
+                  <input required name="name" placeholder="山田 太郎" style="border:1px solid #d8e0ec;border-radius:11px;padding:13px 14px;font-size:15px;color:#26344b;outline:none;background:#fbfcfe;">
+                </label>
+                <label style="display:flex;flex-direction:column;gap:8px;">
+                  <span style="font-size:13.5px;font-weight:700;color:#0b1f3a;">会社名・屋号</span>
+                  <input name="company" placeholder="株式会社○○" style="border:1px solid #d8e0ec;border-radius:11px;padding:13px 14px;font-size:15px;color:#26344b;outline:none;background:#fbfcfe;">
+                </label>
+                <div style="display:flex;flex-wrap:wrap;gap:20px;">
+                  <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:8px;">
+                    <span style="font-size:13.5px;font-weight:700;color:#0b1f3a;">メールアドレス <span style="color:#e8482b;">*</span></span>
+                    <input required type="email" name="email" placeholder="example@mail.com" style="border:1px solid #d8e0ec;border-radius:11px;padding:13px 14px;font-size:15px;color:#26344b;outline:none;background:#fbfcfe;">
+                  </label>
+                  <label style="flex:1 1 160px;display:flex;flex-direction:column;gap:8px;">
+                    <span style="font-size:13.5px;font-weight:700;color:#0b1f3a;">電話番号（任意）</span>
+                    <input type="tel" name="tel" placeholder="090-0000-0000" style="border:1px solid #d8e0ec;border-radius:11px;padding:13px 14px;font-size:15px;color:#26344b;outline:none;background:#fbfcfe;">
+                  </label>
+                </div>
+                <label style="display:flex;flex-direction:column;gap:8px;">
+                  <span style="font-size:13.5px;font-weight:700;color:#0b1f3a;">ご相談内容</span>
+                  <select name="type" style="border:1px solid #d8e0ec;border-radius:11px;padding:13px 14px;font-size:15px;color:#26344b;outline:none;background:#fbfcfe;">
+                    <option>Web集客・SEOについて</option>
+                    <option>SNS運用について</option>
+                    <option>広告運用について</option>
+                    <option>サイト制作について</option>
+                    <option>その他・まだ決まっていない</option>
+                  </select>
+                </label>
+                <label style="display:flex;flex-direction:column;gap:8px;">
+                  <span style="font-size:13.5px;font-weight:700;color:#0b1f3a;">お問い合わせ内容 <span style="color:#e8482b;">*</span></span>
+                  <textarea required name="message" rows="5" placeholder="現在のお悩みやご希望をお聞かせください。" style="border:1px solid #d8e0ec;border-radius:11px;padding:13px 14px;font-size:15px;color:#26344b;outline:none;background:#fbfcfe;resize:vertical;line-height:1.7;"></textarea>
+                </label>
+                <p style="margin:0;font-size:12.5px;color:#8a98ad;line-height:1.7;">送信により<button type="button" data-nav="privacy" style="background:none;border:none;padding:0;color:#1d4ed8;text-decoration:underline;cursor:pointer;font-size:12.5px;">プライバシーポリシー</button>に同意したものとみなします。</p>
+                <button type="submit" class="btn-submit" style="background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(29,78,216,0.28);transition:background .2s;">この内容で送信する</button>
+              </div>
+            </form>
+          </div>
+
+          <aside style="flex:1 1 260px;min-width:250px;display:flex;flex-direction:column;gap:16px;">
+            <div style="background:#0b1f3a;border-radius:18px;padding:28px 26px;color:#fff;">
+              <h3 style="font-family:'Zen Kaku Gothic New';font-weight:700;font-size:18px;margin:0 0 8px;">LINEでも相談OK</h3>
+              <p style="color:rgba(255,255,255,0.8);font-size:13.5px;line-height:1.85;margin:0 0 18px;">チャット感覚で気軽に質問したい方はこちら。やりとりがスムーズです。</p>
+              <a href="#" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#06c755;color:#fff;text-decoration:none;border-radius:999px;padding:14px;font-size:15px;font-weight:700;">LINEで相談する</a>
+            </div>
+            <div style="background:#f4f7fc;border:1px solid #e7eef8;border-radius:18px;padding:26px 24px;">
+              <p style="margin:0 0 14px;font-weight:700;color:#0b1f3a;font-size:15px;">その他の連絡先</p>
+              <p style="margin:0 0 4px;font-size:12.5px;color:#8a98ad;">メール</p>
+              <p style="margin:0 0 16px;font-size:14.5px;color:#374559;">contact@growlink.example.jp</p>
+              <p style="margin:0 0 4px;font-size:12.5px;color:#8a98ad;">受付時間</p>
+              <p style="margin:0;font-size:14.5px;color:#374559;">平日 10:00 - 18:00</p>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ PRIVACY ============ -->
+    <div class="page" data-page="privacy">
+      <div style="background:#0b1f3a;padding:clamp(56px,8vw,88px) 22px;">
+        <div style="max-width:1080px;margin:0 auto;">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:12.5px;color:#7eb0ff;">Privacy Policy</span>
+          <h1 style="font-family:'Zen Kaku Gothic New';font-weight:900;color:#fff;font-size:clamp(26px,4.4vw,42px);margin:12px 0 0;">プライバシーポリシー</h1>
+        </div>
+      </div>
+      <section style="padding:clamp(48px,7vw,80px) 22px;">
+        <div style="max-width:760px;margin:0 auto;">
+          <p style="color:#54657e;font-size:14.5px;line-height:2;margin:0 0 36px;">株式会社グロウリンク（以下「当社」）は、お客様の個人情報を適切に保護することが社会的責務であると考え、以下の方針に基づき個人情報の保護に努めます。</p>
+
+          <div style="display:flex;flex-direction:column;gap:30px;">
+            <div>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:18px;margin:0 0 10px;border-left:4px solid #1d4ed8;padding-left:12px;">1. 個人情報の取得</h2>
+              <p style="color:#54657e;font-size:14.5px;line-height:2;margin:0;">当社は、お問い合わせフォーム等を通じて、お名前・会社名・メールアドレス・電話番号など、サービス提供に必要な範囲で適法かつ公正な手段により個人情報を取得します。</p>
+            </div>
+            <div>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:18px;margin:0 0 10px;border-left:4px solid #1d4ed8;padding-left:12px;">2. 利用目的</h2>
+              <p style="color:#54657e;font-size:14.5px;line-height:2;margin:0;">取得した個人情報は、お問い合わせへの対応、サービスのご提案・ご提供、ご契約の履行、サービス改善のためのご連絡の目的で利用し、これらの範囲を超えて利用することはありません。</p>
+            </div>
+            <div>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:18px;margin:0 0 10px;border-left:4px solid #1d4ed8;padding-left:12px;">3. 第三者への提供</h2>
+              <p style="color:#54657e;font-size:14.5px;line-height:2;margin:0;">当社は、法令に基づく場合を除き、あらかじめお客様の同意を得ることなく個人情報を第三者に提供することはありません。</p>
+            </div>
+            <div>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:18px;margin:0 0 10px;border-left:4px solid #1d4ed8;padding-left:12px;">4. 安全管理</h2>
+              <p style="color:#54657e;font-size:14.5px;line-height:2;margin:0;">当社は、個人情報の漏えい、滅失またはき損の防止その他の安全管理のために、必要かつ適切な措置を講じます。</p>
+            </div>
+            <div>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:18px;margin:0 0 10px;border-left:4px solid #1d4ed8;padding-left:12px;">5. 開示・訂正・削除</h2>
+              <p style="color:#54657e;font-size:14.5px;line-height:2;margin:0;">お客様ご本人から個人情報の開示・訂正・利用停止・削除のご請求があった場合は、ご本人であることを確認の上、法令に従い速やかに対応します。</p>
+            </div>
+            <div>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:18px;margin:0 0 10px;border-left:4px solid #1d4ed8;padding-left:12px;">6. Cookie・アクセス解析</h2>
+              <p style="color:#54657e;font-size:14.5px;line-height:2;margin:0;">当社サイトでは、利用状況の把握とサービス改善のためにCookieおよびGoogle Analytics等のアクセス解析ツールを利用する場合があります。これにより個人を特定できる情報は取得しません。</p>
+            </div>
+            <div>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:18px;margin:0 0 10px;border-left:4px solid #1d4ed8;padding-left:12px;">7. お問い合わせ窓口</h2>
+              <p style="color:#54657e;font-size:14.5px;line-height:2;margin:0;">本ポリシーに関するお問い合わせは、contact@growlink.example.jp までご連絡ください。</p>
+            </div>
+            <div>
+              <h2 style="font-family:'Zen Kaku Gothic New';font-weight:700;color:#0b1f3a;font-size:18px;margin:0 0 10px;border-left:4px solid #1d4ed8;padding-left:12px;">8. 本ポリシーの改定</h2>
+              <p style="color:#54657e;font-size:14.5px;line-height:2;margin:0;">当社は、法令の変更等に応じて本ポリシーを改定することがあります。改定後の内容は本ページに掲載した時点から効力を生じます。</p>
+            </div>
+          </div>
+          <p style="color:#9aa7bb;font-size:13px;margin:40px 0 0;">制定日：2026年1月　／　株式会社グロウリンク（仮称）</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background:#08182e;color:#aebdd2;padding:clamp(48px,7vw,72px) 22px 30px;">
+    <div style="max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;">
+      <div style="flex:1 1 280px;min-width:240px;">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;">G</span>
+          <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:19px;color:#fff;">GROWLINK</span>
+        </div>
+        <p style="font-size:13.5px;line-height:1.95;margin:18px 0 0;max-width:300px;color:#9fb0c8;">中小企業・個人事業主さまの集客を、戦略から運用までまるごとサポートするWEBマーケティングパートナーです。</p>
+      </div>
+      <div style="display:flex;gap:48px;flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:700;font-size:12px;letter-spacing:0.12em;color:#6e82a0;">SITE MAP</span>
+          <button data-nav="top" style="background:none;border:none;text-align:left;color:#c3d0e2;font-size:14px;cursor:pointer;padding:0;">トップ</button>
+          <button data-nav="service" style="background:none;border:none;text-align:left;color:#c3d0e2;font-size:14px;cursor:pointer;padding:0;">サービス紹介</button>
+          <button data-nav="company" style="background:none;border:none;text-align:left;color:#c3d0e2;font-size:14px;cursor:pointer;padding:0;">会社概要</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <span style="font-family:'Plus Jakarta Sans';font-weight:700;font-size:12px;letter-spacing:0.12em;color:#6e82a0;">SUPPORT</span>
+          <button data-nav="contact" style="background:none;border:none;text-align:left;color:#c3d0e2;font-size:14px;cursor:pointer;padding:0;">お問い合わせ</button>
+          <button data-nav="privacy" style="background:none;border:none;text-align:left;color:#c3d0e2;font-size:14px;cursor:pointer;padding:0;">プライバシーポリシー</button>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1080px;margin:36px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,0.1);font-size:12.5px;color:#7388a4;">© <span id="year"></span> GROWLINK（仮称）. All rights reserved.</div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var pages = document.querySelectorAll('.page');
+  var tabs = document.querySelectorAll('.nav-item');
+  var menu = document.getElementById('mobileMenu');
+
+  function closeMenu() { menu.classList.remove('is-open'); }
+
+  function go(page) {
+    pages.forEach(function (p) {
+      p.classList.toggle('is-active', p.getAttribute('data-page') === page);
+    });
+    tabs.forEach(function (t) {
+      t.classList.toggle('is-active', t.getAttribute('data-page-tab') === page);
+    });
+    // reset contact form state when navigating
+    var form = document.getElementById('contactForm');
+    var done = document.getElementById('formDone');
+    if (form && done) { form.style.display = ''; done.style.display = 'none'; form.reset(); }
+    closeMenu();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (history.replaceState) {
+      history.replaceState(null, '', page === 'top' ? '#' : '#' + page);
+    }
+  }
+
+  // delegate all nav clicks
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-nav]');
+    if (el) {
+      e.preventDefault();
+      go(el.getAttribute('data-nav'));
+    }
+  });
+
+  // mobile menu toggle
+  document.getElementById('hamburger').addEventListener('click', function () {
+    menu.classList.add('is-open');
+  });
+  document.getElementById('menuClose').addEventListener('click', closeMenu);
+
+  // contact form submit
+  var form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      form.style.display = 'none';
+      document.getElementById('formDone').style.display = '';
+      try { window.scrollTo(0, 0); } catch (err) {}
+    });
+  }
+
+  // footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var valid = ['top', 'service', 'company', 'contact', 'privacy'];
+  function pageFromHash() {
+    var h = (location.hash || '#top').replace('#', '') || 'top';
+    return valid.indexOf(h) >= 0 ? h : 'top';
+  }
+
+  // respond to manual hash edits and browser back/forward
+  window.addEventListener('hashchange', function () { go(pageFromHash()); });
+
+  // initial page from hash
+  go(pageFromHash());
+})();
+</script>
+</body>
+</html>
